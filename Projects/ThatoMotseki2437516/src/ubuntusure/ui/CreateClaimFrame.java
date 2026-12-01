@@ -1,0 +1,754 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package ubuntusure.ui;
+
+/**
+ *
+ * @author thato
+ */
+import ubuntusure.dao.PolicyDAO;
+import ubuntusure.model.Policy;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import ubuntusure.dao.CustomerDAO;
+import ubuntusure.model.Customer;
+
+public class CreateClaimFrame extends javax.swing.JFrame {
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateClaimFrame.class.getName());
+
+    private List<Customer> customers = new ArrayList<>();
+    private List<Policy> activePolicies;
+    /**
+     * Creates new form CreateClaimFrame
+     */
+    private int currentUserID;
+
+    public CreateClaimFrame(int currentUserID) {
+
+        initComponents();
+
+        this.currentUserID = currentUserID;
+
+        loadActiveCustomers();
+
+        policyComboBox.removeAllItems();
+
+        beneficiaryNameLabel.setVisible(false);
+        beneficiaryNameField.setVisible(false);
+
+        beneficiaryContactLabel.setVisible(false);
+        beneficiaryContactField.setVisible(false);
+
+        setTitle("UbuntuSure - Submit Insurance Claim");
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+    }
+
+    private void loadActivePolicies() {
+
+        try {
+
+            PolicyDAO policyDAO = new PolicyDAO();
+
+            activePolicies = policyDAO.getActivePolicies();
+
+            policyComboBox.removeAllItems();
+            customerComboBox.removeAllItems();
+
+            for (Policy policy : activePolicies) {
+
+                policyComboBox.addItem(
+                        policy.getPolicyNumber() + " - " + policy.getPolicyType()
+                );
+            }
+
+            if (activePolicies.isEmpty()) {
+
+                customerComboBox.addItem("No active policies available");
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "There are currently no active insurance policies.",
+                        "No Active Policies",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to load active policies: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    private void loadActiveCustomers() {
+
+        try {
+
+            CustomerDAO customerDAO = new CustomerDAO();
+
+            customers = customerDAO.getActiveCustomers();
+
+            customerComboBox.removeAllItems();
+
+            for (Customer customer : customers) {
+
+                customerComboBox.addItem(
+                        customer.getFirstname() + " "
+                        + customer.getSurname()
+                );
+            }
+
+            if (customers.isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "There are no active customers available.",
+                        "No Customers",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to load customers: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    private void loadCustomerPolicies(int customerID) {
+
+        try {
+
+            PolicyDAO policyDAO = new PolicyDAO();
+
+            activePolicies = policyDAO.getActivePoliciesByCustomer(customerID);
+
+            policyComboBox.removeAllItems();
+
+            for (Policy policy : activePolicies) {
+
+                policyComboBox.addItem(
+                        policy.getPolicyNumber() + " - "
+                        + policy.getPolicyType()
+                );
+            }
+
+            if (activePolicies.isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "This customer has no active insurance policies.",
+                        "No Active Policies",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+            }
+
+        } catch (SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Unable to load customer policies: " + e.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        headerPanel = new javax.swing.JPanel();
+        BrandLabel = new javax.swing.JLabel();
+        subtitleLabel = new javax.swing.JLabel();
+        accentPanel2 = new java.awt.Panel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        accentPanel = new java.awt.Panel();
+        submitClaimButton = new javax.swing.JButton();
+        clearButton = new javax.swing.JButton();
+        cancelButton = new javax.swing.JButton();
+        customerLabel = new javax.swing.JLabel();
+        customerComboBox = new javax.swing.JComboBox<>();
+        claimDateLabel = new javax.swing.JLabel();
+        policyComboBox = new javax.swing.JComboBox<>();
+        insurancePolicyLabel1 = new javax.swing.JLabel();
+        claimDateTextField = new javax.swing.JTextField();
+        claimAmountLabel = new javax.swing.JLabel();
+        claimAmountField = new javax.swing.JTextField();
+        customerLabel1 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        incidentDescriptionArea = new javax.swing.JTextArea();
+        beneficiaryNameLabel = new javax.swing.JLabel();
+        beneficiaryContactLabel = new javax.swing.JLabel();
+        beneficiaryNameField = new javax.swing.JTextField();
+        beneficiaryContactField = new javax.swing.JTextField();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        headerPanel.setBackground(new java.awt.Color(18, 38, 63));
+        headerPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102)));
+        headerPanel.setPreferredSize(new java.awt.Dimension(1000, 120));
+
+        BrandLabel.setBackground(new java.awt.Color(12, 27, 48));
+        BrandLabel.setFont(new java.awt.Font("Corbel", 1, 30)); // NOI18N
+        BrandLabel.setForeground(new java.awt.Color(255, 255, 255));
+        BrandLabel.setText("UbuntuSure");
+
+        subtitleLabel.setForeground(new java.awt.Color(255, 255, 255));
+        subtitleLabel.setText("YOUR SAFETY, OUR PRIORITY.");
+
+        accentPanel2.setBackground(new java.awt.Color(18, 160, 145));
+        accentPanel2.setForeground(new java.awt.Color(255, 255, 255));
+        accentPanel2.setPreferredSize(new java.awt.Dimension(3, 120));
+
+        javax.swing.GroupLayout accentPanel2Layout = new javax.swing.GroupLayout(accentPanel2);
+        accentPanel2.setLayout(accentPanel2Layout);
+        accentPanel2Layout.setHorizontalGroup(
+            accentPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 3, Short.MAX_VALUE)
+        );
+        accentPanel2Layout.setVerticalGroup(
+            accentPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Submit Insurance Claim");
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo-4.1.png"))); // NOI18N
+
+        javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
+        headerPanel.setLayout(headerPanelLayout);
+        headerPanelLayout.setHorizontalGroup(
+            headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(headerPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(BrandLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(subtitleLabel))
+                .addGap(17, 17, 17)
+                .addComponent(accentPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29)
+                .addComponent(jLabel2)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        headerPanelLayout.setVerticalGroup(
+            headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headerPanelLayout.createSequentialGroup()
+                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, headerPanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(accentPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(headerPanelLayout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel1)
+                                    .addGroup(headerPanelLayout.createSequentialGroup()
+                                        .addComponent(BrandLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(1, 1, 1)
+                                        .addComponent(subtitleLabel)
+                                        .addGap(6, 6, 6)))))))
+                .addGap(14, 14, 14))
+        );
+
+        accentPanel.setBackground(new java.awt.Color(18, 160, 145));
+        accentPanel.setPreferredSize(new java.awt.Dimension(1030, 4));
+
+        javax.swing.GroupLayout accentPanelLayout = new javax.swing.GroupLayout(accentPanel);
+        accentPanel.setLayout(accentPanelLayout);
+        accentPanelLayout.setHorizontalGroup(
+            accentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        accentPanelLayout.setVerticalGroup(
+            accentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 4, Short.MAX_VALUE)
+        );
+
+        submitClaimButton.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        submitClaimButton.setForeground(new java.awt.Color(22, 45, 72));
+        submitClaimButton.setText("Submit Claim");
+        submitClaimButton.setPreferredSize(new java.awt.Dimension(133, 35));
+        submitClaimButton.addActionListener(this::submitClaimButtonActionPerformed);
+
+        clearButton.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        clearButton.setForeground(new java.awt.Color(22, 45, 72));
+        clearButton.setText("Clear");
+        clearButton.setPreferredSize(new java.awt.Dimension(103, 35));
+        clearButton.addActionListener(this::clearButtonActionPerformed);
+
+        cancelButton.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        cancelButton.setForeground(new java.awt.Color(22, 45, 72));
+        cancelButton.setText("Cancel");
+        cancelButton.setPreferredSize(new java.awt.Dimension(103, 35));
+        cancelButton.addActionListener(this::cancelButtonActionPerformed);
+
+        customerLabel.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        customerLabel.setForeground(new java.awt.Color(22, 45, 72));
+        customerLabel.setText("CUSTOMER: ");
+
+        customerComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        customerComboBox.addActionListener(this::customerComboBoxActionPerformed);
+
+        claimDateLabel.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        claimDateLabel.setForeground(new java.awt.Color(22, 45, 72));
+        claimDateLabel.setText("CLAIM DATE:");
+
+        policyComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        policyComboBox.addActionListener(this::policyComboBoxActionPerformed);
+
+        insurancePolicyLabel1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        insurancePolicyLabel1.setForeground(new java.awt.Color(22, 45, 72));
+        insurancePolicyLabel1.setText("INSURANCE POLICY:");
+
+        claimDateTextField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        claimDateTextField.setForeground(new java.awt.Color(22, 45, 72));
+        claimDateTextField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 255), 1, true));
+
+        claimAmountLabel.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        claimAmountLabel.setForeground(new java.awt.Color(22, 45, 72));
+        claimAmountLabel.setText("CLAIM AMOUNT:");
+
+        claimAmountField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        claimAmountField.setForeground(new java.awt.Color(22, 45, 72));
+        claimAmountField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 255), 1, true));
+        claimAmountField.addActionListener(this::claimAmountFieldActionPerformed);
+
+        customerLabel1.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        customerLabel1.setForeground(new java.awt.Color(22, 45, 72));
+        customerLabel1.setText("INCIDENT DESCRIPTION:");
+
+        incidentDescriptionArea.setColumns(20);
+        incidentDescriptionArea.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        incidentDescriptionArea.setForeground(new java.awt.Color(22, 45, 72));
+        incidentDescriptionArea.setRows(5);
+        jScrollPane2.setViewportView(incidentDescriptionArea);
+
+        beneficiaryNameLabel.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        beneficiaryNameLabel.setForeground(new java.awt.Color(22, 45, 72));
+        beneficiaryNameLabel.setText("BENEFICIARY NAME:");
+
+        beneficiaryContactLabel.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        beneficiaryContactLabel.setForeground(new java.awt.Color(22, 45, 72));
+        beneficiaryContactLabel.setText("BENEFICIARY CONTACT:");
+
+        beneficiaryNameField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        beneficiaryNameField.setForeground(new java.awt.Color(22, 45, 72));
+        beneficiaryNameField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 255), 1, true));
+
+        beneficiaryContactField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        beneficiaryContactField.setForeground(new java.awt.Color(22, 45, 72));
+        beneficiaryContactField.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 255), 1, true));
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(headerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 1030, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(insurancePolicyLabel1)
+                    .addComponent(claimDateLabel)
+                    .addComponent(claimAmountLabel)
+                    .addComponent(customerLabel))
+                .addGap(21, 21, 21)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(policyComboBox, 0, 349, Short.MAX_VALUE)
+                    .addComponent(customerComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(claimDateTextField)
+                    .addComponent(claimAmountField))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 63, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(customerLabel1)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 397, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(submitClaimButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(clearButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cancelButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(beneficiaryNameLabel)
+                            .addComponent(beneficiaryContactLabel))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(beneficiaryNameField)
+                            .addComponent(beneficiaryContactField))))
+                .addGap(26, 26, 26))
+            .addComponent(accentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(5, 5, 5)
+                .addComponent(accentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(customerComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(customerLabel)
+                    .addComponent(customerLabel1))
+                .addGap(27, 27, 27)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(policyComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(insurancePolicyLabel1))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(28, 28, 28)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(claimDateLabel)
+                    .addComponent(claimDateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(beneficiaryNameLabel)
+                    .addComponent(beneficiaryNameField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(42, 42, 42)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(claimAmountLabel)
+                    .addComponent(claimAmountField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(beneficiaryContactLabel)
+                    .addComponent(beneficiaryContactField, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(submitClaimButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(clearButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cancelButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void submitClaimButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitClaimButtonActionPerformed
+        // TODO add your handling code here:
+
+        int selectedIndex = policyComboBox.getSelectedIndex();
+
+        if (selectedIndex < 0 || activePolicies == null
+                || selectedIndex >= activePolicies.size()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please select a valid active insurance policy.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        String amountText = claimAmountField.getText().trim();
+        String description = incidentDescriptionArea.getText().trim();
+
+        if (amountText.isEmpty() || description.isEmpty()) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter the claim amount and incident description.",
+                    "Missing Information",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+
+        try {
+
+            java.math.BigDecimal claimAmount
+                    = new java.math.BigDecimal(amountText);
+
+            Policy selectedPolicy = activePolicies.get(selectedIndex);
+
+            ubuntusure.dao.ClaimDAO claimDAO
+                    = new ubuntusure.dao.ClaimDAO();
+
+            boolean isLifePolicy
+                    = "LIFE".equalsIgnoreCase(selectedPolicy.getPolicyType());
+
+            boolean submitted;
+
+            if (isLifePolicy) {
+
+                String beneficiaryName
+                        = beneficiaryNameField.getText().trim();
+
+                String beneficiaryContact
+                        = beneficiaryContactField.getText().trim();
+
+                if (beneficiaryName.isEmpty()
+                        || beneficiaryContact.isEmpty()) {
+
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Please enter the registered beneficiary's name and contact.",
+                            "Missing Beneficiary Information",
+                            JOptionPane.WARNING_MESSAGE
+                    );
+                    return;
+                }
+
+                submitted = claimDAO.submitClaim(
+                        selectedPolicy.getPolicyID(),
+                        currentUserID,
+                        claimAmount,
+                        description,
+                        beneficiaryName,
+                        beneficiaryContact
+                );
+
+            } else {
+
+                submitted = claimDAO.submitClaim(
+                        selectedPolicy.getPolicyID(),
+                        currentUserID,
+                        claimAmount,
+                        description
+                );
+            }
+
+            if (submitted) {
+
+                Object[] customerDetails
+                        = claimDAO.getLatestSubmittedClaimDetails(
+                                selectedPolicy.getPolicyID(),
+                                currentUserID
+                        );
+
+                boolean notificationSent = false;
+
+                if (customerDetails != null) {
+
+                    int customerID = (int) customerDetails[0];
+                    String firstname = (String) customerDetails[1];
+                    String surname = (String) customerDetails[2];
+                    String email = (String) customerDetails[3];
+                    String claimNumber = (String) customerDetails[4];
+                    String policyNumber = (String) customerDetails[5];
+
+                    ubuntusure.service.NotificationService notificationService
+                            = new ubuntusure.service.NotificationService();
+
+                    notificationSent = notificationService.sendNotification(
+                            customerID,
+                            null,
+                            null,
+                            "CLAIM_SUBMISSION",
+                            email,
+                            "UbuntuSure - Claim Successfully Submitted",
+                            "Dear " + firstname + " " + surname + ",\n\n"
+                            + "Your insurance claim has been successfully submitted.\n\n"
+                            + "CLAIM DETAILS\n"
+                            + "------------------------------\n"
+                            + "Claim Number: " + claimNumber + "\n"
+                            + "Policy Number: " + policyNumber + "\n"
+                            + "Claim Amount: M" + claimAmount + "\n"
+                            + "Status: SUBMITTED\n\n"
+                            + "Your claim will now undergo assessment by "
+                            + "our claims department.\n\n"
+                            + "Thank you for choosing UbuntuSure Insurance.\n\n"
+                            + "Kind regards,\n"
+                            + "UbuntuSure Insurance Team"
+                    );
+                }
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Claim submitted successfully!"
+                        + (notificationSent
+                                ? "\nConfirmation email sent."
+                                : "\nClaim saved, but email notification failed."),
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+                dispose();
+
+            } else {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Claim could not be submitted. "
+                        + "The selected policy may no longer be active "
+                        + "or may be outside its coverage dates.",
+                        "Submission Failed",
+                        JOptionPane.WARNING_MESSAGE
+                );
+            }
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter a valid numerical claim amount.",
+                    "Invalid Amount",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    e.getMessage(),
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+        } catch (java.sql.SQLException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Database error: " + e.getMessage(),
+                    "Submission Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_submitClaimButtonActionPerformed
+
+    private void clearButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButtonActionPerformed
+        // TODO add your handling code here:
+        claimAmountField.setText("");
+        claimDateTextField.setText("");
+        incidentDescriptionArea.setText("");
+
+        beneficiaryNameField.setText("");
+        beneficiaryContactField.setText("");
+    }//GEN-LAST:event_clearButtonActionPerformed
+
+    private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
+        // TODO add your handling code here:
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to cancel claim submission?",
+                "Confirm Cancellation",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (choice == JOptionPane.YES_OPTION) {
+            dispose();
+        }
+    }//GEN-LAST:event_cancelButtonActionPerformed
+
+    private void claimAmountFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_claimAmountFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_claimAmountFieldActionPerformed
+
+    private void customerComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customerComboBoxActionPerformed
+        // TODO add your handling code here:
+        int selectedIndex = customerComboBox.getSelectedIndex();
+
+        policyComboBox.removeAllItems();
+
+        if (selectedIndex < 0 || selectedIndex >= customers.size()) {
+            activePolicies = new ArrayList<>();
+            return;
+        }
+
+        Customer selectedCustomer = customers.get(selectedIndex);
+
+        loadCustomerPolicies(selectedCustomer.getCustomerID());
+    }//GEN-LAST:event_customerComboBoxActionPerformed
+
+    private void policyComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_policyComboBoxActionPerformed
+        // TODO add your handling code here:
+
+        int selectedIndex = policyComboBox.getSelectedIndex();
+
+    if (selectedIndex < 0 || activePolicies == null
+            || selectedIndex >= activePolicies.size()) {
+
+        beneficiaryNameLabel.setVisible(false);
+        beneficiaryNameField.setVisible(false);
+        beneficiaryContactLabel.setVisible(false);
+        beneficiaryContactField.setVisible(false);
+
+        return;
+    }
+
+    Policy selectedPolicy = activePolicies.get(selectedIndex);
+
+    boolean isLifePolicy =
+            "LIFE".equalsIgnoreCase(selectedPolicy.getPolicyType());
+
+    beneficiaryNameLabel.setVisible(isLifePolicy);
+    beneficiaryNameField.setVisible(isLifePolicy);
+    beneficiaryContactLabel.setVisible(isLifePolicy);
+    beneficiaryContactField.setVisible(isLifePolicy);
+
+    }//GEN-LAST:event_policyComboBoxActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new CreateClaimFrame(1).setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel BrandLabel;
+    private java.awt.Panel accentPanel;
+    private java.awt.Panel accentPanel2;
+    private javax.swing.JTextField beneficiaryContactField;
+    private javax.swing.JLabel beneficiaryContactLabel;
+    private javax.swing.JTextField beneficiaryNameField;
+    private javax.swing.JLabel beneficiaryNameLabel;
+    private javax.swing.JButton cancelButton;
+    private javax.swing.JTextField claimAmountField;
+    private javax.swing.JLabel claimAmountLabel;
+    private javax.swing.JLabel claimDateLabel;
+    private javax.swing.JTextField claimDateTextField;
+    private javax.swing.JButton clearButton;
+    private javax.swing.JComboBox<String> customerComboBox;
+    private javax.swing.JLabel customerLabel;
+    private javax.swing.JLabel customerLabel1;
+    private javax.swing.JPanel headerPanel;
+    private javax.swing.JTextArea incidentDescriptionArea;
+    private javax.swing.JLabel insurancePolicyLabel1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JComboBox<String> policyComboBox;
+    private javax.swing.JButton submitClaimButton;
+    private javax.swing.JLabel subtitleLabel;
+    // End of variables declaration//GEN-END:variables
+}
